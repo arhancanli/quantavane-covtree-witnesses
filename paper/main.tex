@@ -1,0 +1,186 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}\newcommand{\cH}{\mathcal H}\newcommand{\cY}{\mathcal Y}
+\title{Three-element covtree nodes\\ with no witness of size $n+3$}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, December 2026 (version 1.0)}
+\begin{document}
+\maketitle\sloppy
+
+\begin{abstract}
+Covtree is a tree for growing causal sets without labels. A node at level $n$ is a set of $k$ unlabelled orders of size $n$ that is exactly the set of $n$-element down-sets of some finite order, called a witness.
+Gutzeit, Shaban, Yeats and Zalel (arXiv 2605.00622) study how large the smallest witness has to be. They suspect that $n+3$ elements suffice for $k=3$, and mention $n+3k-3$ as a hope for general $k$.
+For $k=4$ the hoped bound was already refuted publicly in November 2026, by the GitHub user ElonSG in issue 27788 of the-omega-institute/trureturing, with three disjoint stars; the same idea works for every fixed $k\ge4$ and gives, for large even $n$, an excess over $n$ of at least $n/2+1$.
+That issue does not treat $k=3$, which is the subject of this note. For $k=3$ we give an explicit covtree node at level $n=135$ whose smallest witness has $n+4=139$ elements, so the bound $n+3$ suspected by Gutzeit, Shaban, Yeats and Zalel fails at every level $n\ge135$; moreover
+no bound $n+c$ with $c$ constant holds for $k=3$, since for each $r\ge2$ there is a three-element node at level $n=3\cdot8^{r-1}+2r-3$ whose smallest witness has exactly $n+r$ elements. The excess of these nodes grows like $\frac13\log_2n$; the known upper bound is $(n+3)/2$. The true order of growth for $k=3$ is open.
+\end{abstract}
+
+\section{Introduction}
+\textbf{Covtree.} In causal set theory a discrete spacetime is a partially ordered set. Covtree, introduced in \cite{DIOSZ} and studied in \cite{Z}, describes the growth of such an order without giving labels to its elements. All orders here are finite and are taken up to isomorphism. A \emph{down-set} contains with every element
+everything below it; an \emph{$n$-down-set} is one with $n$ elements. A set $\Gamma=\{P_1,\dots,P_k\}$ of $k$ different orders of size $n$ is a \emph{node} at level $n$ if there is an order $Q$ whose $n$-down-sets are, up to isomorphism, exactly $P_1,\dots,P_k$. Such a $Q$ is a \emph{witness} of $\Gamma$. Write $w(\Gamma)$ for the size
+of a smallest witness and call $w(\Gamma)-n$ the \emph{excess} of $\Gamma$. A bound on $w(\Gamma)$ tells how far one has to search to decide whether a given set is a node.
+
+\textbf{What was known.} Gutzeit, Shaban, Yeats and Zalel \cite{GSYZ} prove $w(\Gamma)\le n(k-1)$ for $k\ge3$ and $w(\Gamma)\le\frac32(n+1)$ for $k=3$, and they show that no bound $n+2k+c$ with a constant $c$ holds. For $k=3$ they find excess at most 3 in an exhaustive search over witnesses with up to 9 elements (10 for height at most 3), and write
+that they suspect $w(\Gamma)\le n+3$ in this case. For general $k$ they mention $n+3k-3$ as a bound one could hope for.
+
+\emph{The case $k\ge4$.} On 7 November 2026 the GitHub user ElonSG published a counterexample to the general hope with $k=4$ \cite{E}: the disjoint union of three stars, with $n=2r+2$ and smallest witness of size $3r+4$. The issue notes that this rules out every bound $n+f(k)$ with $f(4)$ finite. The idea extends to every $k\ge4$; we give the short argument, with credit, in Section \ref{stars}.
+There the excess is linear in $n$. The issue does not treat $k=3$.
+
+\textbf{What is new} is the case $k=3$.
+
+\begin{theorem}\label{small}
+There is a node $\Gamma$ with three elements at level $n=135$ with $w(\Gamma)=139=n+4$. Hence at every level $n\ge135$ there is a three-element node with no witness of size at most $n+3$.
+\end{theorem}
+\begin{theorem}\label{big}
+For every $r\ge2$ there is a three-element node $\Gamma$ at level $n=3\cdot8^{\,r-1}+2r-3$ with $w(\Gamma)=n+r$. So there is no constant $c$ with $w(\Gamma)\le n+c$ for all three-element nodes.
+\end{theorem}
+\begin{corollary}\label{growth}
+Let $e_3(n)$ be the largest excess of a three-element node at level $n$. Then $e_3$ is non-decreasing, and $\frac13\log_2n-1<e_3(n)\le\frac12(n+3)$ for $n\ge25$. The upper bound is the theorem of \cite{GSYZ}.
+\end{corollary}
+The level 135 is the smallest at which we found excess 4. We do not claim that it is the smallest possible.
+
+\textbf{The idea.} In a node $\{A,B,C\}$ with a large smallest witness, $A$ and $C$ sit far apart in the witness, and all the $n$-down-sets that one meets when exchanging elements to go from $A$ to $C$ are copies of $B$ (\cite[Lemma 5.2]{GSYZ}). A smaller witness would arise by letting $A$ and $C$ overlap more. To prevent this, the lower part of our orders
+carries a geometry that is invisible in $B$, but makes an overlap of $A$ and $C$ visible as a fourth member. For Theorem \ref{big} it is the affine geometry over $\F_2$, for Theorem \ref{small} a system of triangles over $\F_{19}$.
+
+\section{Four or more elements: disjoint stars}\label{stars}
+Let $L_s$ be the star with $s$ minimal elements and one element above all of them.
+\begin{theorem}[ElonSG \cite{E} for $k=4$; the same idea for $k\ge4$]
+Let $k\ge4$, $r\ge\max(1,k-4)$ and $n=2r+2$. The $n$-down-sets of $Q=L_r+L_r+L_{r+1}+\dots+L_{r+k-3}$ (disjoint union) form a node with $k$ elements, and each of its witnesses has at least $3r+4=n+\frac n2+1$ elements.
+\end{theorem}
+\begin{proof}
+A down-set that contains the tops of two stars contains both stars. So it has at least $2r+2$ elements, with equality only for $L_r+L_r$. The other $n$-down-sets contain at most one top. They are the antichain and, for $j=0,\dots,k-3$, the star $L_{r+j}$ with $r+1-j\ge0$ further minimal elements. There are enough minimal elements for all of these, so there are $1+1+(k-2)=k$ classes.
+
+Let $W$ be a witness. It has two elements $a,b$ above disjoint sets $P_a,P_b$ of $r$ minimal elements and above nothing else, an element $c$ above exactly a set $P_c$ of $r+1$ minimal elements, and at least $n$ minimal elements. Suppose that $P_c$ meets $P_a$. Then $|P_a\cup P_c|\le2r$, and we can add minimal elements to get a set $M\supseteq P_a\cup P_c$ of $2r$ minimal elements. Now $M\cup\{a,c\}$ is an $n$-down-set with two
+non-minimal elements, and there is an element below both. No member of the node is like this. So $P_c$ is disjoint from $P_a$, and in the same way from $P_b$, and $|W|\ge r+r+(r+1)+3$.
+\end{proof}
+Hence for every $k\ge4$ no bound $n+f(k)$ holds, in particular not $n+3k-3$. For $k=4$ the order $Q$ itself has $3r+4$ elements.
+
+For $k=3$ this does not work as it stands: the member $L_r+L_r$, which keeps the stars apart, is a member in addition to the antichain and the two sorts of single stars. We tried to combine stars with the constructions below to get an excess for $k=3$ that is linear, or a power of $n$, and did not succeed.
+
+\section{Two lemmas}
+The \emph{height} of $x$ is the number of elements of a longest chain with top $x$. It is the same in an order and in any down-set that contains $x$.
+\begin{lemma}\label{low}
+Let $\Gamma$ be a node at level $n$ all of whose members have height exactly $h\ge2$. Call an element \emph{low} if its height is less than $h$. Suppose the member $B$ has $N$ low elements and no member has more. Let $Q'$ be a witness of $\Gamma$ and let $Q''$ be the
+set of its elements of height at most $h$. Then $Q''$ is a witness, it has exactly $N$ low elements, and they are the low elements of every copy of $B$ in $Q''$.
+\end{lemma}
+\begin{proof}
+$Q''$ is a down-set of $Q'$ containing every copy of every member, so it is a witness. Let $B'\subseteq Q''$ be a down-set isomorphic to $B$ and
+suppose that some low element of $Q''$ is not in $B'$; let $x$ be a minimal such element. Everything below $x$ is low, hence in $B'$, so $B'\cup\{x\}$
+is a down-set. Let $t\in B'$ have height $h$. No element of $Q''$ is higher and $x$ is low, so $t$ is maximal in $B'\cup\{x\}$, and $(B'\cup\{x\})\setminus\{t\}$ is
+an $n$-down-set with $N+1$ low elements. It is not isomorphic to a member of $\Gamma$, a contradiction.
+\end{proof}
+\begin{lemma}\label{bottom}
+Let $1\oplus P$ be $P$ with a new least element. If $\Gamma$ is a node at level $n\ge1$, then $1\oplus\Gamma=\{1\oplus P:P\in\Gamma\}$ is a node at level
+$n+1$ with the same number of elements, and $w(1\oplus\Gamma)=w(\Gamma)+1$.
+\end{lemma}
+\begin{proof}
+If $Q$ is a witness of $\Gamma$ then $1\oplus Q$ is a witness of $1\oplus\Gamma$. Conversely let $Q'$ be a witness of $1\oplus\Gamma$ and let $P'$ be
+an $(n+1)$-down-set of $Q'$, with least element $0$. If $Q'$ had a minimal element $y\ne0$, then $y\notin P'$, and $P'\cup\{y\}$ minus a maximal element of $P'$ different
+from $0$ would be an $(n+1)$-down-set with two minimal elements, which is impossible. So $Q'=1\oplus Q$, the $(n+1)$-down-sets of $Q'$ are the orders $1\oplus D$ with $D$
+an $n$-down-set of $Q$, and $Q$ is a witness of $\Gamma$.
+\end{proof}
+So the excess of a node is kept when a least element is added, $e_3$ is non-decreasing, and the second sentence of Theorem \ref{small} follows from the first.
+
+\section{Proof of Theorem \ref{small}}\label{sec135}
+\textbf{Blocks.} Work in $V=\F_{19}$. Let $\omega=7$; then $\omega^3=1$ and $\omega^2=11$. The non-zero squares are $1,4,5,6,7,9,11,16,17$, and $-1$ is not a square. For $c\in V$ and $s\ne0$ let $\Delta(c,s)=\{c+s,c+\omega s,c+\omega^2s\}$. The family $\cY$ of \emph{blocks} consists of
+\[57\text{ four-sets }\Delta(c,s)\cup\{c\}\ (s\text{ a square})\quad\text{and}\quad57\text{ triples }\Delta(c,s)\ (s\text{ not a square}).\]
+In a four-block, $c$ is the \emph{centre}. Call $\Delta(c,s)$ an \emph{A-triangle} if $s$ is a square and a \emph{C-triangle} if not. Call a triple \emph{bad} if it consists of the centre and two other points of a four-block.
+The group $G$ of the 171 maps $x\mapsto ax+b$, $a$ a non-zero square, preserves $\cY$ and is transitive on the 171 unordered pairs. The C-triangles are the sets $\{x,x+a,x-7a\}$ with $a$ a square. As one of $a,-a$ is a square, every pair lies in exactly one of them. Every point lies in
+$12+9=21$ blocks and every pair in $2+1=3$.
+
+\textbf{Finite check.} (i) \emph{A set $W\subseteq V$ with at most $5$ points that contains an A-triangle and a C-triangle contains a bad triple.} The two triangles meet, since $3+3>5$. By transitivity we may take the A-triangle $\{0,1,8\}=\Delta(3,16)$. Its stabiliser in $G$ is generated by
+$x\mapsto7x+1$. There are $3+3\cdot7=24$ C-triangles that meet it, in 8 orbits of size 3. Representatives:
+\begin{center}\begin{tabular}{cccc}\toprule C-triangle&bad triple&four-block&centre\\\midrule
+$0,1,12$&$1,8,12$&$1,2,8,12$&1\\ $0,2,16$&$1,2,8$&$1,2,8,12$&1\\ $0,3,5$&$0,1,3$&$0,1,3,8$&3\\ $0,4,10$&$4,8,10$&$4,8,10,13$&4\\
+$0,6,15$&$0,8,15$&$0,8,9,15$&8\\ $0,9,13$&$0,8,9$&$0,8,9,15$&8\\ $0,11,18$&$0,1,11$&$0,1,7,11$&0\\ $0,14,17$&$8,14,17$&$8,12,14,17$&8\\\bottomrule\end{tabular}\end{center}
+(ii) \emph{The set $W_0=\Delta(0,1)\cup\Delta(0,2)=\{1,7,11\}\cup\{2,3,14\}$ contains exactly one A-triangle, exactly one C-triangle and no bad triple.} This is a check of 20 triples. So the only blocks that meet $W_0$ in three or more points are
+$\{0,1,7,11\}$, which meets it in $\{1,7,11\}$, and $\{2,3,14\}$.
+
+\textbf{The orders.} Let $X$ have minimal elements $p_v$, $v\in V$, and an element $y_S$ for every $S\in\cY$, with $p_v<y_S$ if and only if $v\in S$. So $|X|=19+114=133$. For $W\subseteq V$ let $X+W$ be $X$ with additional elements $u_v$, $v\in W$, where $u_v$ lies above all of $X$ except
+the set $O_v=\{y_S:v\in S\}$. The heights of $p_v,y_S,u_v$ are $1,2,3$, and low means ``in $X$''. Put $n=135$. Let $B=X+\{v,w\}$ with $v\ne w$; by the action of $G$ this is one isomorphism class. For a triple $t\subseteq S\in\cY$ let $D(S,t)=(X\setminus\{y_S\})\cup\{u_v:v\in t\}$. It has 135 elements, and it is a down-set of $X+W$ whenever $t\subseteq W$.
+
+\begin{lemma}\label{iso}
+If $D(S,t)\cong D(S',t')$, then there is a permutation $\pi$ of $V$ that preserves $\cY$, with $\pi(S)=S'$ and $\pi(t)=t'$.
+\end{lemma}
+\begin{proof}
+An isomorphism $\theta$ maps low elements to low elements and minimal ones to minimal ones, so $\theta(p_v)=p_{\pi(v)}$ for a permutation $\pi$, and $\pi$ maps $\cY\setminus\{S\}$ onto $\cY\setminus\{S'\}$. The points that lie in only 20 blocks of $\cY\setminus\{S\}$ are the points of $S$; all others lie in 21. So $\pi(S)=S'$, and $\pi$ preserves $\cY$.
+The low elements not below $u_v$, $v\in t$, are the 20 elements $y_R$ with $v\in R\ne S$. The point $v$ is the only one that lies in all these $R$, since a pair lies in 3 blocks. So $\theta(u_v)=u_{\pi(v)}$ and $\pi(t)=t'$.
+\end{proof}
+Let $A$ be $D(S,t)$ for a four-block $S$ and its A-triangle $t$, and let $C=D(S,S)$ for a three-block $S$. Each is one isomorphism class, because $G$ is transitive on four-blocks and on three-blocks. By Lemma \ref{iso} and the sizes of the blocks, $D(S,t)\not\cong C$ for every four-block $S$; in particular $A\not\cong C$.
+We also need $D(S,t)\not\cong A$ for a bad triple $t$ of $S$. By Lemma \ref{iso} it is enough to recognise the centre of $S$ from $\cY$ alone. For $x\in S$ join $x$ to each of the other three points of $S$ by its unique three-block and take the three third points. For $S=\{0,1,7,11\}$ and $x=0$ they are $12,8,18$, and $\{8,12,18\}=\Delta(0,8)$ is a block.
+For $x=1$ they are $12,16,5$, from the three-blocks $\{0,1,12\}$, $\{1,7,16\}$, $\{1,5,11\}$, and $\{5,12,16\}$ is not a block, because the three-block through $12$ and $16$ is $\{3,12,16\}$. The points $7$ and $11$ are images of $1$ under powers of $x\mapsto7x$, which preserves $S$. By transitivity on four-blocks the centre is the only point of a four-block whose third points form a block.
+
+\textbf{A witness with 139 elements.} Let $Q=X+W_0$, so $|Q|=133+6=n+4$. Its $n$-down-sets are the complements of the up-sets $R$ with four elements. $R$ contains no $p_v$, since $p_v$ lies below 21 elements $y_S$. If $y_S\in R$, then $R$ contains all $u_v$ with $v\in W_0\setminus S$, so $|W_0\cap S|\ge3$. By (ii) $S$ is one of two blocks, $|W_0\cap S|=3$,
+and $R=\{y_S\}\cup\{u_v:v\in W_0\setminus S\}$. This gives $A$ once and $C$ once. Otherwise $R$ consists of four elements $u_v$ and the down-set is $B$. So $Q$ is a witness of $\Gamma=\{A,B,C\}$.
+
+\textbf{No smaller witness.} Let $Q'$ be a witness of $\Gamma$. $A$ and $C$ have 132 low elements, $B$ has 133, and all three have height 3. By Lemma \ref{low} we may assume that $Q'=X'\cup T$, where $X'$ is the set of low elements, $|X'|=133$, and $T$ is the set of elements of height 3, and there is an isomorphism $\varphi:X'\to X$.
+For different $t,t'\in T$ the down-set $X'\cup\{t,t'\}$ has 135 elements, 133 of them low, so it is isomorphic to $B$. Composing with $\varphi^{-1}$ gives an automorphism of $X$. An automorphism of $X$ comes from a permutation of $V$ that preserves $\cY$, so it permutes the sets $O_v$. These are different for different $v$, since $|O_v|=21$ and $|O_v\cap O_w|=3$.
+So there are different points $v(t)$, $t\in T$, such that $t$ lies above exactly the elements of $X'\setminus\varphi^{-1}(O_{v(t)})$. Let $W=\{v(t):t\in T\}$, so $|W|=|T|$; then $\varphi$ extends to an isomorphism $Q'\to X+W$.
+If $S\in\cY$, $t\subseteq S\cap W$ and $|t|=3$, then $D(S,t)$ is an $n$-down-set of $X+W$ with 132 low elements, so it is $A$ or $C$. So $W$ contains no bad triple. On the other hand $X+W$ has a down-set isomorphic to $A$. It misses one low element, which is maximal in $X$, so it is some $y_S$; its three elements of height 3 are not above
+$y_S$. So it is $D(S,t)$ with $t\subseteq S\cap W$, and $t$ is an A-triangle. In the same way $W$ contains a C-triangle. By (i) $|W|\ge6$, and $|Q'|\ge133+6=139$. \qed
+
+\section{Proof of Theorem \ref{big}}\label{secbig}
+\textbf{The orders.} Let $m\ge3$ and $e\ge m$, and let $F=\F_2^e$. For $f\in F$ and $\varepsilon\in\F_2$ let $\ell_{f,\varepsilon}:F\to\F_2$, $\ell_{f,\varepsilon}(x)=f\cdot x+\varepsilon$. Let $\cH$ be the set of the $2(2^e-1)$ non-constant functions among these, those with $f\ne0$. Let $X=F\cup\cH$, with
+$x<\ell$ if and only if $\ell(x)=1$, and no other relations; so the elements of $\cH$ are the affine hyperplanes, each above its points. For $M\subseteq\cH$ let $X+M$ be $X$ with a new element $u_\ell$ for each $\ell\in M$,
+which lies above all elements of $X$ except $\ell$. Points have height 1, elements of $\cH$ height 2, the $u_\ell$ height 3, and low means ``in $X$''.
+
+\textbf{Three classes.} For $S\subseteq\cH$ write $\Sigma S$ for the sum of its elements, a function on $F$. Let $M\subseteq\cH$ with $|M|=m$. Call $M$ \emph{independent} if $\Sigma S$ is not constant for any non-empty $S\subseteq M$. Call $M$ a \emph{circuit of type $j$}, $j\in\{0,1\}$, if $\Sigma M$ is the constant $j$ and $\Sigma S$ is not constant for any non-empty proper subset $S$ of $M$.
+An isomorphism $X+M\to X+M'$ respects heights, so it restricts to an automorphism $\sigma$ of $X$, and $\sigma$ takes $M$ to $M'$. Now $\sigma$ permutes $F$ and permutes $\cH$, and since an element of $\cH$ is the indicator function of the set of points below it, $\sigma$ acts on $\cH$ by $\ell\mapsto\ell\circ\sigma^{-1}$. This is compatible with sums and fixes the constants. So the three properties are invariants of the order $X+M$.
+
+Conversely, each property determines $X+M$. Let $M=\{\ell_{f_i,\varepsilon_i}\}$ and $M'=\{\ell_{f'_i,\varepsilon'_i}\}$ be independent. A sum is constant if and only if its linear parts add to $0$, so
+$f_1,\dots,f_m$ are linearly independent, and so are $f'_1,\dots,f'_m$. Choose an invertible linear $L$ with $f'_i\cdot Lx=f_i\cdot x$ for all $i$ and $x$, and
+$t\in F$ with $f'_i\cdot t=\varepsilon_i+\varepsilon'_i$ for all $i$. Then $\sigma(x)=Lx+t$ satisfies $\ell_{f'_i,\varepsilon'_i}\circ\sigma=\ell_{f_i,\varepsilon_i}$ and maps hyperplanes to hyperplanes, so it induces an automorphism of $X$ that takes $M$ to $M'$. For two circuits of type $j$ apply this to $m-1$ elements of each; the last one is their sum plus $j$.
+Let $B$, $A_0$, $A_1$ be the three classes (independent, type 0, type 1), $\Gamma=\{B,A_0,A_1\}$, and $n=|X|+m$.
+
+\textbf{Lower bound.} Suppose $\Gamma$ is a node, and let $Q'$ be a witness. Every member has $N=|X|$ low elements and height 3. By Lemma \ref{low} we may assume that $Q'$ consists of a set $X'$ of $N$ low elements and a set $T$ of elements of height 3, and there is an isomorphism $\varphi:X'\to X$. The $n$-down-sets all have $N$ low elements,
+so they are the sets $X'\cup M$ with $M\subseteq T$, $|M|=m$. An isomorphism from $X'\cup M$ to a member of $\Gamma$, composed with $\varphi^{-1}$ on the low part, is an automorphism of $X$. So each $t\in T$ lies above all of $X'$ except one element, which is $\varphi^{-1}(\ell_t)$ for some $\ell_t\in\cH$.
+For $S\subseteq T$ let $\Sigma S=\sum_{t\in S}\ell_t$. By the invariance above, for every $M\subseteq T$ with $|M|=m$,
+\begin{equation}\label{proper}
+\Sigma S\ \text{is not constant for any non-empty proper subset }S\text{ of }M .
+\end{equation}
+Let $X'\cup M_0\cong A_0$ and $X'\cup M_1\cong A_1$. Then $\Sigma M_0=0$ and $\Sigma M_1=1$. So $S=M_0\mathbin{\triangle}M_1$ is not empty, $\Sigma S=1$, and $|S|=2|M_1\setminus M_0|$. If $|S|<m$, choose $M$ with $S\subset M\subseteq M_0\cup M_1$ and $|M|=m$; this contradicts \eqref{proper}. So $|M_1\setminus M_0|\ge m/2$ and
+\begin{equation}\label{lower}
+|Q'|\ge N+|M_0\cup M_1|\ge N+m+\lceil m/2\rceil=n+\lceil m/2\rceil .
+\end{equation}
+
+\textbf{A witness of this size.} Let $r\ge2$, $m=2r-1$ and $e=3(r-1)\ge m$. Then $|X|=2^e+2(2^e-1)$ and $n=3\cdot8^{\,r-1}+2r-3$.
+Take a basis of $F$, split into three parts of $r-1$ vectors. Let $K$, $K_0$, $K_1$ be the sets of the functions $\ell_{f,0}$ with $f$ in the first, second and third part. Let $P_0=K_0\cup\{\Sigma K+\Sigma K_0\}$ and
+$P_1=K_1\cup\{\Sigma K+\Sigma K_1+1\}$. The non-empty $S\subseteq K\cup P_0\cup P_1$ for which $\Sigma S$ is constant are $K\cup P_0$ and $K\cup P_1$, with $2r-1=m$ elements and sums $0$ and $1$, and
+$P_0\cup P_1$, with $2r=m+1$ elements. So the $m$-subsets are one circuit of each type and otherwise independent sets, which occur.
+Let $Q=X+(K\cup P_0\cup P_1)$. It has $|X|+3r-1=n+r$ elements. An up-set of $Q$ that meets $X$ contains all but at most one of the $3r-1$ elements of height 3, so it has at least $3r-1>r$ elements. So the $n$-down-sets of $Q$, the complements of the up-sets with $r$ elements, are the $X+M$ with $M\subseteq K\cup P_0\cup P_1$, $|M|=m$. Hence $\Gamma$ is a node with witness $Q$, and with \eqref{lower} $w(\Gamma)=n+r$. \qed
+
+\textbf{Proof of Corollary \ref{growth}.} Let $n_r=3\cdot8^{\,r-1}+2r-3$. Then $n_r<8^r$ and $n_2=25$. For $n\ge25$ take the largest $r$ with $n_r\le n$. Then $n<n_{r+1}<8^{r+1}$, and by Lemma \ref{bottom} $e_3(n)\ge e_3(n_r)\ge r>\frac13\log_2n-1$. \qed
+
+\begin{center}\begin{tabular}{lccccc}\toprule
+node&Theorem \ref{big}, $r=2$&Theorem \ref{small}&$r=3$&$r=4$&$r=5$\\\midrule
+level $n$&25&135&195&1541&12295\\
+smallest witness&27&139&198&1545&12300\\\bottomrule\end{tabular}\end{center}
+For $k=3$ the general hope $n+3k-3$ is $n+6$. It fails from $n=n_7=786443$ on.
+
+\section{Open questions}
+\begin{enumerate}\itemsep2pt
+\item How fast does $e_3(n)$ grow? It lies between $\frac13\log_2n-1$ and $\frac12(n+3)$. For fixed $k\ge4$ and large $n$ the largest excess is at least $\frac n2$, by Section \ref{stars} and Lemma \ref{bottom}.
+\item What is the smallest level with a three-element node of excess 4? It is at most 135. We found 135 by a computer search over block systems with a large symmetry group. The search was not exhaustive.
+\end{enumerate}
+
+\section*{Programs}
+The proofs above are complete without a computer, except for the two finite checks in Section \ref{sec135}, which can also be done by hand. The repository \url{https://github.com/arhancanli/quantavane-covtree-witnesses} contains the order with 139 elements as a text file and programs that test the statements. One of them
+finds the smallest witness of the node of Theorem \ref{small} by an exhaustive search that uses neither the blocks nor the lemmas: starting from each of the three members in turn, there is no witness with 136, 137 or 138 elements, and exactly one with 139. For $r=2$ a brute-force search with no assumption on the height finds no witness with 26 elements and exactly one with 27. The programs are described in \texttt{programs/README.txt}.
+
+\section*{Use of AI tools}
+AI tools were used for assistance in all parts of this work: finding and writing the proof, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it.
+
+\begin{thebibliography}{9}\itemsep0pt
+\bibitem{DIOSZ} F.~Dowker, N.~Imambaccus, A.~Owens, R.~Sorkin, S.~Zalel, A manifestly covariant framework for causal set dynamics, Class.\ Quantum Grav.\ 37 (2020) 085003.
+\bibitem{E} ElonSG (GitHub user), Open problem (preregistration): refute Gutzeit--Shaban--Yeats--Zalel's Section 6 hoped bound $n+3k-3$ (arXiv:2605.00622v1), issue 27788 of the repository the-omega-institute/trureturing, 7 November 2026, \url{https://github.com/the-omega-institute/trureturing/issues/27788}.
+\bibitem{GSYZ} J.~Gutzeit, K.~Shaban, K.~Yeats, S.~Zalel, Sizes of witnesses in covtree, arXiv:2605.00622 (2026).
+\bibitem{Z} S.~Zalel, The structure of covtree: searching for manifestly covariant causal set dynamics, Class.\ Quantum Grav.\ 38 (2021) 015001, arXiv:2008.02607.
+\end{thebibliography}
+\end{document}
