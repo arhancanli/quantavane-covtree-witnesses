@@ -1,7 +1,7 @@
 import QGCovThree
 
 /-!
-# Lemma 3 of the paper and the reduction: a witness contains a copy of some `X + W` that is a witness
+# Lemma 5 of the paper and the reduction: a witness contains a copy of some `X + W` that is a witness
 
 If the node is the set of `n`-down-sets of `X + W0`, `n = |X| + m`, `m ≥ 2`, then every witness `Q` contains,
 as a down-set, a copy of `X + W` for a set `W`, and `X + W` has the same `n`-down-sets.
@@ -41,7 +41,7 @@ theorem lo_or_hi (F : Full I O) {D : Set Q} (hD : IsLowerSet D) {A : Set Y} {T :
     have : (e ⟨s, hsD⟩ : Three I O) < e ⟨x, hx⟩ := e.lt_iff_lt.2 hs
     exact low_iso' hD e ⟨s, hsD⟩ (low_of_lt F this)
 
-/-- **Lemma 3** (for height 3): all low elements lie in every copy of `B`. -/
+/-- **Lemma 5** (for height 3, down-sets of the orders `X + W`): all low elements lie in every copy of `B`. -/
 theorem low_subset (F : Full I O) {n : ℕ}
     (h1 : ∀ D : Set Q, IsLowerSet D → D.ncard = n → ∃ (A : Set Y) (T : Set V),
       IsLowerSet (shape I O A T) ∧ Nonempty (D ≃o shape I O A T))

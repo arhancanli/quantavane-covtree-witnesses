@@ -1,6 +1,6 @@
 # Three-element covtree nodes with no witness of size n+3
 
-**Arhan Canli** (Quantavane). Preprint, December 2026, version 1.1: [`paper/main.pdf`](paper/main.pdf). The results for k = 3 are proved in Lean 4. Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, December 2026, version 1.2: [`paper/main.pdf`](paper/main.pdf). The results for k = 3 are proved in Lean 4. Not peer reviewed.
 
 Covtree is a tree for growing causal sets without labels. A *node* at level n is a set of k unlabelled orders of size n that is exactly the set of n-element down-sets of some finite order, a *witness*.
 How large must the smallest witness be? Gutzeit, Shaban, Yeats and Zalel ([arXiv 2605.00622](https://arxiv.org/abs/2605.00622)) suspect that n+3 elements suffice for k = 3, and mention n+3k-3 as a hope for general k.
@@ -33,7 +33,7 @@ All results for k = 3 are proved in Lean 4 with Mathlib, with nothing assumed an
 | the largest excess is non-decreasing and more than (1/3)·log₂ n - 1 for n ≥ 25 | `Covtree.e3_mono`, `Covtree.e3_lower` |
 | the order in `programs/order139.txt` is a witness | `Covtree.order139_witness` |
 
-Not in Lean: k ≥ 4 (ElonSG) and the upper bound (n+3)/2 (Gutzeit et al.). What Lean cannot check is whether the definitions say what they should: they are in `lean/QGCovDef.lean`, on one page.
+Not in Lean: k ≥ 4 (ElonSG), the upper bound (n+3)/2 (Gutzeit et al.), and the first lemma of the paper in general (Lean has the case that is used). What Lean cannot check is whether the definitions say what they should: they are in `lean/QGCovDef.lean`, on one page.
 
 ## Programs
 Two separately written sets of programs, all exact; see [`programs/README.txt`](programs/README.txt). One of them finds the smallest witness of the level-135 node by an exhaustive search that uses neither the geometry nor the lemmas of the paper.

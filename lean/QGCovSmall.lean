@@ -67,7 +67,7 @@ theorem classify {D : Set U19} (hD : IsLowerSet D) (hn : D.ncard = 135) :
     refine ⟨S', T, ?_, by omega, fun v hv => hT S' (by rw [hS']; rfl) v hv⟩
     rw [show A = {S'}ᶜ by rw [← hS', compl_compl]]
 
-/-- **Lemma 5.** An isomorphism `D(S,t) ≅ D(S',t')` gives a permutation of the points that preserves the
+/-- **Lemma 7.** An isomorphism `D(S,t) ≅ D(S',t')` gives a permutation of the points that preserves the
 blocks and takes `S` to `S'` and `t` to `t'`. -/
 theorem lemma_iso {S S' : Bk} {t t' : Set (Fin 19)} (h : ∀ v ∈ t, mem v S) (h' : ∀ v ∈ t', mem v S')
     (e : Nonempty (DD S t ≃o DD S' t')) : ∃ (π : Fin 19 ≃ Fin 19) (ρ : Bk ≃ Bk),

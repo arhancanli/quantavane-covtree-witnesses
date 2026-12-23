@@ -257,7 +257,7 @@ theorem order139_witness : ∃ inst : PartialOrder (Fin 139),
   ⟨PartialOrder.lift place place_inj, place_le,
     @witness_of_copy (Fin 139) (PartialOrder.lift place place_inj) _ place (fun _ _ => Iff.rfl) place_range⟩
 
-/-! ## The blocks as in Section 5: `Δ(c,s) = {c+s, c+7s, c+11s}` -/
+/-! ## The blocks as in Section 4: `Δ(c,s) = {c+s, c+7s, c+11s}` -/
 
 /-- `s` is a non-zero square modulo 19. -/
 def IsSq (s : Fin 19) : Prop := ∃ a : Fin 19, a ≠ 0 ∧ s = a * a

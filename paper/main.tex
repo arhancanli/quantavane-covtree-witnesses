@@ -10,7 +10,7 @@
 \newcommand{\F}{\mathbb F}\newcommand{\cH}{\mathcal H}\newcommand{\cY}{\mathcal Y}
 \title{Three-element covtree nodes\\ with no witness of size $n+3$}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{Preprint, version 1.1, 23 December 2026}
+\date{Preprint, version 1.2, 23 December 2026}
 \begin{document}
 \maketitle\sloppy
 
@@ -173,7 +173,7 @@ For $k=3$ the general hope $n+3k-3$ is $n+6$. It fails from $n=n_7=786443$ on.
 \section*{Formal proof in Lean 4}
 \begin{sloppypar}
 The results for $k=3$ are formalised and proved in Lean~4 (version 4.35.0) with the library Mathlib. Nothing is assumed, and the proofs use only the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The names, in the name space \texttt{Covtree}, are \texttt{theorem1} (the node at level $135$ and $w(\Gamma)=139$), \texttt{theorem1\_all} (at every level $n\ge135$ a three-element node with $w(\Gamma)=n+4$ exactly), \texttt{theorem2} and \texttt{no\_constant} (Theorem \ref{big}), \texttt{e3\_mono} and \texttt{e3\_lower} (Corollary \ref{growth} without the upper bound), and \texttt{order139\_witness} (the order with 139 elements in the repository is a witness).
-The definitions of an unlabelled order, a down-set, a node and $w(\Gamma)$ are those of the introduction; they are in the file \texttt{QGCovDef}. The proofs follow Sections 3 to 5; the two finite checks for level $135$ are evaluated by Lean's kernel. Not in Lean: Section \ref{stars} on $k\ge4$, the upper bound of \cite{GSYZ}, and Lemma \ref{low} for heights other than $3$, the only case that is used. The files, and a public log of a build from the sources with a replay through Lean's kernel, are in the repository.
+The definitions of an unlabelled order, a down-set, a node and $w(\Gamma)$ are those of the introduction; they are in the file \texttt{QGCovDef}. The proofs follow Sections 3 to 5; the two finite checks for level $135$ are evaluated by Lean's kernel. Not in Lean: Section \ref{stars} on $k\ge4$, the upper bound of \cite{GSYZ}, and Lemma \ref{low} in general: Lean has only the case that is used, height $3$ and members that are down-sets of the orders $X+W$. The files, and a public log of a build from the sources with a replay through Lean's kernel, are in the repository.
 \end{sloppypar}
 
 \section*{Programs}

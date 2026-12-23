@@ -1,6 +1,6 @@
 import QGCovDef
 
-/-! # Lemma 4 of the paper: a new least element keeps the excess of a node -/
+/-! # Lemma 6 of the paper: a new least element keeps the excess of a node -/
 
 namespace Covtree
 
@@ -163,7 +163,7 @@ theorem bottom_witness {n : ℕ} (hn : 1 ≤ n) {Γ : Set Unlabelled} (hΓ : Γ.
   · rw [← Nat.card_congr e.toEquiv]
     exact Finite.card_option
 
-/-- **Lemma 4.** `1 ⊕ Γ` is a node at level `n+1` with the same number of elements, and
+/-- **Lemma 6.** `1 ⊕ Γ` is a node at level `n+1` with the same number of elements, and
 `w(1 ⊕ Γ) = w(Γ) + 1`. -/
 theorem lemma_bottom {k n : ℕ} (hk : 1 ≤ k) (hn : 1 ≤ n) {Γ : Set Unlabelled} (h : IsNode k n Γ) :
     IsNode k (n + 1) (addBottom '' Γ) ∧ witnessSize (n + 1) (addBottom '' Γ) = witnessSize n Γ + 1 := by

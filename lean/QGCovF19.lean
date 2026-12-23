@@ -1,7 +1,7 @@
 import QGCovDef
 
 /-!
-# The block system on 19 points: the finite checks of Section 5 of the paper
+# The block system on 19 points: the finite checks of Section 4 of the paper
 
 Points: `Fin 19` (integers mod 19). Blocks: `(c, j)`, `c : Fin 19`, `j : Fin 6`; the block `(c, j)` is the
 translate by `c` of the `j`-th base block. Base blocks 0, 1, 2 have four points, `c` is the centre;
