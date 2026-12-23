@@ -29,4 +29,5 @@ jobs:
       - shell: bash
         run: |
           (${{ matrix.run }}) | tee out.txt
-          tail -n 1 out.txt | grep -q 'ALL CHECKS PASSED'
+          if grep -qE 'FAILED|Traceback' out.txt; then exit 1; fi
+          grep -q '^ *ALL CHECKS PASSED' out.txt
