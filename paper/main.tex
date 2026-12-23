@@ -10,7 +10,7 @@
 \newcommand{\F}{\mathbb F}\newcommand{\cH}{\mathcal H}\newcommand{\cY}{\mathcal Y}
 \title{Three-element covtree nodes\\ with no witness of size $n+3$}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{Preprint, December 2026 (version 1.0)}
+\date{Preprint, version 1.1, 23 December 2026}
 \begin{document}
 \maketitle\sloppy
 
@@ -19,7 +19,7 @@ Covtree is a tree for growing causal sets without labels. A node at level $n$ is
 Gutzeit, Shaban, Yeats and Zalel (arXiv 2605.00622) study how large the smallest witness has to be. They suspect that $n+3$ elements suffice for $k=3$, and mention $n+3k-3$ as a hope for general $k$.
 For $k=4$ the hoped bound was already refuted publicly in November 2026, by the GitHub user ElonSG in issue 27788 of the-omega-institute/trureturing, with three disjoint stars; the same idea works for every fixed $k\ge4$ and gives, for large even $n$, an excess over $n$ of at least $n/2+1$.
 That issue does not treat $k=3$, which is the subject of this note. For $k=3$ we give an explicit covtree node at level $n=135$ whose smallest witness has $n+4=139$ elements, so the bound $n+3$ suspected by Gutzeit, Shaban, Yeats and Zalel fails at every level $n\ge135$; moreover
-no bound $n+c$ with $c$ constant holds for $k=3$, since for each $r\ge2$ there is a three-element node at level $n=3\cdot8^{r-1}+2r-3$ whose smallest witness has exactly $n+r$ elements. The excess of these nodes grows like $\frac13\log_2n$; the known upper bound is $(n+3)/2$. The true order of growth for $k=3$ is open.
+no bound $n+c$ with $c$ constant holds for $k=3$, since for each $r\ge2$ there is a three-element node at level $n=3\cdot8^{r-1}+2r-3$ whose smallest witness has exactly $n+r$ elements. The excess of these nodes grows like $\frac13\log_2n$; the known upper bound is $(n+3)/2$. The true order of growth for $k=3$ is open. All statements for $k=3$ except the known upper bound are also proved in Lean~4.
 \end{abstract}
 
 \section{Introduction}
@@ -169,6 +169,12 @@ For $k=3$ the general hope $n+3k-3$ is $n+6$. It fails from $n=n_7=786443$ on.
 \item How fast does $e_3(n)$ grow? It lies between $\frac13\log_2n-1$ and $\frac12(n+3)$. For fixed $k\ge4$ and large $n$ the largest excess is at least $\frac n2$, by Section \ref{stars} and Lemma \ref{bottom}.
 \item What is the smallest level with a three-element node of excess 4? It is at most 135. We found 135 by a computer search over block systems with a large symmetry group. The search was not exhaustive.
 \end{enumerate}
+
+\section*{Formal proof in Lean 4}
+\begin{sloppypar}
+The results for $k=3$ are formalised and proved in Lean~4 (version 4.35.0) with the library Mathlib. Nothing is assumed, and the proofs use only the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The names, in the name space \texttt{Covtree}, are \texttt{theorem1} (the node at level $135$ and $w(\Gamma)=139$), \texttt{theorem1\_all} (at every level $n\ge135$ a three-element node with $w(\Gamma)=n+4$ exactly), \texttt{theorem2} and \texttt{no\_constant} (Theorem \ref{big}), \texttt{e3\_mono} and \texttt{e3\_lower} (Corollary \ref{growth} without the upper bound), and \texttt{order139\_witness} (the order with 139 elements in the repository is a witness).
+The definitions of an unlabelled order, a down-set, a node and $w(\Gamma)$ are those of the introduction; they are in the file \texttt{QGCovDef}. The proofs follow Sections 3 to 5; the two finite checks for level $135$ are evaluated by Lean's kernel. Not in Lean: Section \ref{stars} on $k\ge4$, the upper bound of \cite{GSYZ}, and Lemma \ref{low} for heights other than $3$, the only case that is used. The files, and a public log of a build from the sources with a replay through Lean's kernel, are in the repository.
+\end{sloppypar}
 
 \section*{Programs}
 The proofs above are complete without a computer, except for the two finite checks in Section \ref{sec135}, which can also be done by hand. The repository \url{https://github.com/arhancanli/quantavane-covtree-witnesses} contains the order with 139 elements as a text file and programs that test the statements. One of them

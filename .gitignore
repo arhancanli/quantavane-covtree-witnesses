@@ -2,3 +2,6 @@ __pycache__/
 .DS_Store
 programs/classify135
 programs/family_brute
+.lake/
+lake-manifest.json
+*.olean
